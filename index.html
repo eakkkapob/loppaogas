@@ -75,10 +75,7 @@
   </div>
 
   <script>
-    // ---------------------------------------------------------
-    // จุดสำคัญ: เจ้านายนำลิงก์ Web App ที่คัดลอกไว้มาวางตรงนี้เลยนะเจ้าคะ
-    const API_URL = "https://script.google.com/macros/s/AKfycbzuSnpNZeWnjYmVbxRizifz0PyVV0TQfGGpR-rv0cf6_-mQT2qQUv8th3mdU1U9ObAk/exec";
-    // ---------------------------------------------------------
+    const API_URL = "วาง_URL_เว็บแอปของเจ้านายตรงนี้เจ้าค่ะ";
 
     var map = L.map('map').setView([14.79, 100.61], 11);
     
@@ -101,24 +98,33 @@
     var allMarkers = [], rawData = [];
     var isAddMode = false;
 
+    // เปลี่ยนโลโก้เชลล์เรียบร้อยแล้วเจ้าค่ะ
     const logos = {
       'PTT': 'https://static.wixstatic.com/media/1181e7_1a4fe5c7db184727a13bce8add348986.png/v1/fill/w_314,h_350,al_c,lg_1,q_85,enc_avif,quality_auto/1181e7_1a4fe5c7db184727a13bce8add348986.png',
       'Bangchak': 'https://www.bangchak.co.th/assets/images/logo.png',
       'PT': 'https://www.ptgenergy.co.th/assets/img/logo.png',
-      'Shell': 'https://www.shell.co.th/etc.clientlibs/shell/clientlibs/clientlib-site/resources/resources/images/shell-logo.png',
+      'Shell': 'https://uppic.cloud/ib/9qQcmlanvzKaei3_1774252932.png',
       'Generic': 'https://cdn-icons-png.flaticon.com/512/3448/3448636.png'
+    };
+
+    var geoOptions = {
+      enableHighAccuracy: false, 
+      timeout: 10000, 
+      maximumAge: 300000 
     };
 
     function locateUser() {
       if (navigator.geolocation) {
         Swal.fire({ title: 'กำลังดึงพิกัด', text: 'รอสักครู่เจ้าค่ะ', allowOutsideClick: false, showConfirmButton: false });
         Swal.showLoading();
+        
         navigator.geolocation.getCurrentPosition(function(pos) {
           Swal.close();
           map.setView([pos.coords.latitude, pos.coords.longitude], 14);
         }, function(err) {
-          Swal.fire('เกิดข้อผิดพลาด', 'ไม่สามารถเข้าถึงตำแหน่งได้ รบกวนตรวจสอบการตั้งค่าเบราว์เซอร์เจ้าค่ะ', 'error');
-        });
+          Swal.close();
+          Swal.fire('เกิดข้อผิดพลาด', 'ใช้เวลาค้นหานานเกินไป หรือสัญญาณถูกปิดกั้น รบกวนลองอีกครั้งนะเจ้าคะ', 'error');
+        }, geoOptions);
       } else {
         Swal.fire('เกิดข้อผิดพลาด', 'อุปกรณ์ไม่รองรับการระบุตำแหน่งเจ้าค่ะ', 'error');
       }
@@ -127,7 +133,7 @@
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(function(pos) {
         map.setView([pos.coords.latitude, pos.coords.longitude], 14);
-      }, function() {});
+      }, function() {}, geoOptions);
     }
 
     function getMarkerSize() {
@@ -154,9 +160,8 @@
       });
     });
 
-    // เปลี่ยนจาก google.script.run เป็น fetch API เจ้าค่ะ
     function loadData() {
-      if(API_URL === "วาง_URL_เว็บแอปของเจ้านายตรงนี้เจ้าค่ะ") return;
+      if(API_URL === "https://script.google.com/macros/s/AKfycbzuSnpNZeWnjYmVbxRizifz0PyVV0TQfGGpR-rv0cf6_-mQT2qQUv8th3mdU1U9ObAk/exec") return;
       
       fetch(API_URL)
         .then(response => response.json())
